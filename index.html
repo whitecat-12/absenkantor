@@ -1,22 +1,22 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"><title>Absensi Karyawan</title>
-<meta name="theme-color" content="#0b6b5f">
+<html lang="id"><head><meta charset="utf-8"><title>Absensi Karyawan · Mitra Pratama</title>
+<meta name="theme-color" content="#0b4f9e">
 <meta name="claude:search" content="Aplikasi absensi karyawan: absen masuk dan pulang dengan selfie dan lokasi GPS, hitung keterlambatan, dasbor kehadiran, rekap harian dan bulanan, pengajuan izin, serta perhitungan gaji. Tampil bersih dan responsif di HP. Mirip aplikasi presensi kantor atau HRIS sederhana.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{
-  --bg:#eef3f2;--card:#fff;--tx:#10201c;--mu:#6a7a76;--bd:#e0e8e6;
-  --pr:#0f766e;--pr2:#17a894;--prt:#fff;
+  --bg:#f1f5fb;--card:#fff;--tx:#101b2a;--mu:#64748b;--bd:#dce6f2;
+  --pr:#0b4f9e;--pr2:#1e6bd6;--prt:#fff;
   --ok:#15803d;--wa:#b45309;--er:#b91c1c;
   --r:18px;color-scheme:light dark;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0d1418;--card:#161f26;--tx:#e7eef2;--mu:#8fa1ab;--bd:#243038;
-  --pr:#2dd4bf;--pr2:#5eead4;--prt:#06201d;--ok:#4ade80;--wa:#fbbf24;--er:#f87171;
+  --bg:#0b121a;--card:#131e2a;--tx:#e7eef2;--mu:#94a6ba;--bd:#273649;
+  --pr:#60a5fa;--pr2:#93c5fd;--prt:#061a33;--ok:#4ade80;--wa:#fbbf24;--er:#f87171;
 }}
 :root[data-theme="dark"]{
-  --bg:#0d1418;--card:#161f26;--tx:#e7eef2;--mu:#8fa1ab;--bd:#243038;
-  --pr:#2dd4bf;--pr2:#5eead4;--prt:#06201d;--ok:#4ade80;--wa:#fbbf24;--er:#f87171;
+  --bg:#0b121a;--card:#131e2a;--tx:#e7eef2;--mu:#94a6ba;--bd:#273649;
+  --pr:#60a5fa;--pr2:#93c5fd;--prt:#061a33;--ok:#4ade80;--wa:#fbbf24;--er:#f87171;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -31,8 +31,8 @@ h1{font-size:20px;margin:0}h2{font-size:16px;margin:0 0 12px;letter-spacing:-.2p
 /* ---------- top bar ---------- */
 .ab{position:sticky;top:0;z-index:12;display:flex;align-items:center;gap:12px;
   padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;
-  background:linear-gradient(135deg,#0b6b5f,#12a08b);color:#fff;
-  box-shadow:0 2px 16px rgba(11,107,95,.28)}
+  background:linear-gradient(135deg,#073b73,#0b4f9e 55%,#1e6bd6);color:#fff;
+  box-shadow:0 2px 16px rgba(7,59,115,.28)}
 .ab b{font-size:17px;font-weight:650;letter-spacing:-.2px}
 .sub{font-size:12px;opacity:.82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .av{width:38px;height:38px;border-radius:13px;background:rgba(255,255,255,.2);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none;border:1px solid rgba(255,255,255,.25)}
@@ -41,7 +41,7 @@ h1{font-size:20px;margin:0}h2{font-size:16px;margin:0 0 12px;letter-spacing:-.2p
 
 /* ---------- hero ---------- */
 .hero{position:relative;overflow:hidden;text-align:center;color:#fff;padding:22px 20px 108px;
-  background:linear-gradient(160deg,#0b6b5f 0%,#12a08b 60%,#17a894 100%);
+  background:linear-gradient(160deg,#073b73 0%,#0b4f9e 55%,#1e6bd6 100%);
   border-radius:0 0 30px 30px}
 .hero::before{content:'';position:absolute;width:230px;height:230px;border-radius:50%;background:rgba(255,255,255,.09);right:-70px;top:-80px}
 .hero::after{content:'';position:absolute;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.07);left:-50px;bottom:-60px}
@@ -52,17 +52,18 @@ h1{font-size:20px;margin:0}h2{font-size:16px;margin:0 0 12px;letter-spacing:-.2p
 .hd{opacity:.88;font-size:13.5px;letter-spacing:.2px}
 .chip{display:inline-block;background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.24);
   padding:5px 14px;border-radius:999px;font-size:13px;backdrop-filter:blur(6px)}
-.logo{width:68px;height:68px;margin:0 auto;border-radius:22px;background:rgba(255,255,255,.18);
-  border:1px solid rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center;font-size:28px}
-.logo svg.svg-inline--fa{width:32px;height:32px}
+.logo{width:68px;height:68px;margin:0 auto;border-radius:22px;background:#fff;
+  border:1px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.logo svg{width:44px;height:auto;display:block}
 
 /* ---------- absen circle ---------- */
-.cb{--rc:rgba(18,160,139,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+.cb{--rc:rgba(30,107,214,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
   width:158px;height:158px;margin:-102px auto 16px;border-radius:50%;border:6px solid var(--bg);
-  background:linear-gradient(145deg,#12a08b,#0b6b5f);color:#fff;font-weight:700;font-size:12.5px;letter-spacing:.8px;
-  box-shadow:0 12px 30px rgba(11,107,95,.42);cursor:pointer;position:relative;animation:rg 2.4s infinite;transition:transform .15s}
+  background:linear-gradient(145deg,#1e6bd6,#0b4f9e);color:#fff;font-weight:700;font-size:12.5px;letter-spacing:.8px;
+  box-shadow:0 12px 30px rgba(11,79,158,.42);cursor:pointer;position:relative;animation:rg 2.4s infinite;transition:transform .15s}
 .cb.out{background:linear-gradient(145deg,#f59e0b,#d97706);box-shadow:0 12px 30px rgba(217,119,6,.42);--rc:rgba(245,158,11,.55)}
-.cb:disabled{background:linear-gradient(145deg,#9fb4b1,#8aa19e);color:#eef3f2;box-shadow:none;animation:none;cursor:default}
+.cb:disabled{background:linear-gradient(145deg,#9aa8b8,#7c8b9d);color:#eef3f2;box-shadow:none;animation:none;cursor:default}
 .cb svg.svg-inline--fa{width:38px;height:38px}
 @keyframes rg{0%{box-shadow:0 12px 30px rgba(0,0,0,.18),0 0 0 0 var(--rc)}100%{box-shadow:0 12px 30px rgba(0,0,0,.18),0 0 0 30px transparent}}
 
@@ -98,7 +99,7 @@ h1{font-size:20px;margin:0}h2{font-size:16px;margin:0 0 12px;letter-spacing:-.2p
 .sc span{font-size:12px;opacity:.92}
 .s1{background:linear-gradient(135deg,#059669,#34d399)}
 .s2{background:linear-gradient(135deg,#d97706,#fbbf24)}
-.s3{background:linear-gradient(135deg,#2563eb,#60a5fa)}
+.s3{background:linear-gradient(135deg,#475569,#94a3b8)}
 .s4{background:linear-gradient(135deg,#dc2626,#f87171)}
 
 /* ---------- list rows ---------- */
@@ -115,8 +116,8 @@ h1{font-size:20px;margin:0}h2{font-size:16px;margin:0 0 12px;letter-spacing:-.2p
 .dt span{font-size:10.5px;font-weight:600}
 
 /* ---------- totals & charts ---------- */
-.tot{background:linear-gradient(135deg,#0b6b5f,#17a894);color:#fff;border-radius:20px;padding:16px 18px;
-  margin-bottom:12px;display:flex;flex-direction:column;gap:2px;box-shadow:0 12px 24px -14px rgba(11,107,95,.9)}
+.tot{background:linear-gradient(135deg,#073b73,#1e6bd6);color:#fff;border-radius:20px;padding:16px 18px;
+  margin-bottom:12px;display:flex;flex-direction:column;gap:2px;box-shadow:0 12px 24px -14px rgba(11,79,158,.9)}
 .tot b{font-size:27px;font-variant-numeric:tabular-nums}
 .tot span{opacity:.87;font-size:13px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
@@ -125,7 +126,7 @@ h1{font-size:20px;margin:0}h2{font-size:16px;margin:0 0 12px;letter-spacing:-.2p
 .ln{display:flex;justify-content:space-between;font-size:13.5px;padding:6px 0;border-top:1px dashed var(--bd)}
 .bars{display:flex;gap:8px;align-items:flex-end;height:110px;padding-top:6px}
 .bars div{flex:1;text-align:center;font-size:11.5px;color:var(--mu)}
-.bars i{display:block;background:linear-gradient(180deg,#17a894,#0b6b5f);border-radius:6px 6px 0 0;min-height:3px;transition:height .3s}
+.bars i{display:block;background:linear-gradient(180deg,#2b7de9,#0b4f9e);border-radius:6px 6px 0 0;min-height:3px;transition:height .3s}
 
 /* ---------- forms ---------- */
 label{display:block;font-size:12.5px;font-weight:650;color:var(--mu);margin:14px 0 6px 2px;letter-spacing:.2px}
@@ -169,16 +170,16 @@ button.sm{padding:7px 13px;font-size:12.5px}
 button:active{transform:scale(.96)}
 button:disabled{opacity:.5;cursor:not-allowed}
 .fpb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;
-  padding:18px;border:0;border-radius:20px;background:linear-gradient(135deg,#0b6b5f,#17a894);color:#fff;
-  font:700 15px inherit;cursor:pointer;box-shadow:0 10px 22px -10px rgba(11,107,95,.9);
+  padding:18px;border:0;border-radius:20px;background:linear-gradient(135deg,#073b73,#1e6bd6);color:#fff;
+  font:700 15px inherit;cursor:pointer;box-shadow:0 10px 22px -10px rgba(11,79,158,.9);
   animation:pl 2.4s ease-in-out infinite;margin-bottom:6px}
 .fpb svg.svg-inline--fa{width:40px;height:40px}
 div.fpb{width:84px;height:84px;border-radius:50%;padding:0;margin:0 auto 12px}
 @keyframes pl{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
 
 .fab{position:fixed;right:max(18px,calc(50vw - 262px));bottom:calc(86px + env(safe-area-inset-bottom,0px));
-  width:58px;height:58px;border-radius:20px;border:0;background:linear-gradient(135deg,#0b6b5f,#17a894);
-  color:#fff;font-size:22px;box-shadow:0 12px 24px -8px rgba(11,107,95,.8);cursor:pointer;z-index:14;transition:transform .15s}
+  width:58px;height:58px;border-radius:20px;border:0;background:linear-gradient(135deg,#073b73,#1e6bd6);
+  color:#fff;font-size:22px;box-shadow:0 12px 24px -8px rgba(11,79,158,.8);cursor:pointer;z-index:14;transition:transform .15s}
 .fab:active{transform:scale(.94)}
 
 /* ---------- bottom nav ---------- */
@@ -201,7 +202,7 @@ div.fpb{width:84px;height:84px;border-radius:50%;padding:0;margin:0 auto 12px}
 video,#md img{width:100%;border-radius:16px;background:#000;transform:scaleX(-1)}
 #md img{transform:none}
 #tt{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
-  background:#101a18;color:#fff;padding:11px 18px;border-radius:12px;display:none;z-index:30;max-width:90%;
+  background:#0b1524;color:#fff;padding:11px 18px;border-radius:12px;display:none;z-index:30;max-width:90%;
   font-size:13.5px;box-shadow:0 12px 26px -10px rgba(0,0,0,.7);animation:fi .2s}
 .th{width:34px;height:34px;border-radius:9px;object-fit:cover;cursor:pointer;vertical-align:middle;margin-right:4px;
   border:1px solid var(--bd)}
@@ -330,13 +331,22 @@ async function kirim(foto){
   save();closeMd();toast('Absen '+(jenis==='in'?'masuk':'pulang')+' tercatat '+t);render();
 }
 
-/* ===== login ===== */
+/* ===== brand & login ===== */
 const ic=c=>'<i class="fas '+c+'"></i>';
 const IC={dash:'fa-table-columns',clock:'fa-clock',hist:'fa-clock-rotate-left',rekap:'fa-list-check',izin:'fa-calendar-check',emp:'fa-users',cfg:'fa-sliders',out:'fa-right-from-bracket',in:'fa-right-to-bracket'};
+const brandMark=()=>`<svg viewBox="0 0 120 80" aria-hidden="true">
+<polygon points="6,10 26,10 14,62 0,50" fill="#0b4f9e"/>
+<polygon points="36,10 56,10 30,82 16,70" fill="#0b4f9e"/>
+<polygon points="66,10 86,10 46,82 32,70" fill="#0b4f9e"/>
+<polygon points="30,10 42,10 36,28" fill="#6b7280"/>
+<polygon points="60,10 72,10 66,28" fill="#6b7280"/>
+<polygon points="92,10 100,10 78,52 68,44" fill="#6b7280"/>
+</svg>`;
 function loginView(){
-  return '<div class="hero lg"><div class="logo">'+ic(IC.in)+'</div>'
-  +'<h1 style="color:#fff;margin-top:14px;font-size:22px">Absensi Karyawan</h1>'
-  +'<div class="hd" style="margin-top:4px">Catat kehadiran dengan selfie &amp; GPS</div></div>'
+  return '<div class="hero lg"><div class="logo">'+brandMark()+'</div>'
+  +'<h1 style="color:#fff;margin-top:14px;font-size:22px;letter-spacing:.4px">Mitra Pratama</h1>'
+  +'<div class="hd" style="letter-spacing:3px;font-size:10.5px;font-weight:700;opacity:.72;margin-top:1px">SOLUTION</div>'
+  +'<div class="hd" style="margin-top:14px;opacity:.9">Absensi Karyawan · Selfie &amp; GPS</div></div>'
   +'<div class="c fi" style="margin-top:-66px"><div class="card">'+fpBtn()
   +'<label>Masuk sebagai</label><div class="seg" id="lrSeg">'
   +'<button type="button" data-r="k" class="on" onclick="setRole(\'k\')">Karyawan</button>'
@@ -411,7 +421,7 @@ function vRiw(){
 }
 const q=JSON.stringify;
 const IC2={ok:'fa-circle-check',warn:'fa-triangle-exclamation',user:'fa-user-clock'};
-const PAL=['#0f766e','#2563eb','#7c3aed','#db2777','#ea580c','#0891b2','#65a30d','#b45309'];
+const PAL=['#0b4f9e','#1e6bd6','#2563eb','#3b82f6','#475569','#64748b','#0891b2','#334155'];
 const col=s=>PAL[[...String(s)].reduce((h,c)=>h+c.charCodeAt(0),0)%PAL.length];
 const avt=n=>'<div class="av2" style="background:'+col(n)+'">'+esc(String(n).charAt(0).toUpperCase())+'</div>';
 function mini(id){const p=payroll(id,ymd(nowD()).slice(0,7));
@@ -421,6 +431,9 @@ function mini(id){const p=payroll(id,ymd(nowD()).slice(0,7));
  +'<div class="tile"><span class="mu" style="font-size:12.5px">Alpa</span><b class="Alpa">'+p.alpa+'</b></div>'
  +'<div class="tile"><span class="mu" style="font-size:12.5px">Izin/Sakit/Cuti</span><b>'+p.izin+p.izinP+'</b></div></div>';
 }
+/* ============================================================
+   DASBOR – header sudah digabung ke dalam hero (tidak dobel)
+   ============================================================ */
 function vDash(){
  const d=ymd(nowD());let h=0,t=0,iz=0,b=0;
  const rows=db.emp.map(e=>{const r=statusOf(e.id,d),s=r.s;
@@ -434,7 +447,14 @@ function vDash(){
  const ring='<svg width="88" height="88" viewBox="0 0 88 88"><circle cx="44" cy="44" r="34" fill="none" stroke="rgba(255,255,255,.24)" stroke-width="9"/>'
  +'<circle cx="44" cy="44" r="34" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-pc/100))+'" transform="rotate(-90 44 44)"/>'
  +'<text x="44" y="50" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">'+pc+'%</text></svg>';
- return '<div class="hero sm"><div style="display:flex;align-items:center;gap:16px">'
+ // HERO tunggal: avatar + nama + tombol keluar digabung di dalam hero
+ return '<div class="hero sm" style="padding:calc(18px + env(safe-area-inset-top,0px)) 20px 78px">'
+ +'<div style="display:flex;align-items:center;gap:12px;margin-bottom:18px">'
+ +'<div class="av" style="font-size:11px;letter-spacing:.4px">MP</div>'
+ +'<div style="flex:1;min-width:0"><b style="font-size:16px;font-weight:650;letter-spacing:-.2px">Dasbor</b>'
+ +'<div class="sub">Mitra Pratama · Administrator</div></div>'
+ +'<button class="ib" onclick="logout()" aria-label="Keluar">'+ic(IC.out)+'</button></div>'
+ +'<div style="display:flex;align-items:center;gap:16px">'
  +'<div style="flex:1"><div class="hd">Kehadiran hari ini</div>'
  +'<div style="font-size:36px;font-weight:700;line-height:1.2">'+h+'<span style="font-size:18px;font-weight:400;opacity:.78"> / '+n+'</span></div>'
  +'<div class="hd" id="tgl" style="margin-top:2px"></div></div>'+ring+'</div></div>'
@@ -653,9 +673,13 @@ function render(){
  const V={absen:vAbsen,riw:vRiw,dash:vDash,rekap:vRekap,izin:vIzin,emp:vEmp,cfg:vCfg};
  if(!V[S.tab])S.tab=T[0][0];
  const nm=adm?'Administrator':emp(S.user.id).name,cur=T.find(t=>t[0]===S.tab)||T[0];
- a.innerHTML='<div class="ab"><div class="av">'+esc(nm.charAt(0).toUpperCase())+'</div>'
- +'<div style="flex:1;min-width:0"><b>'+cur[1]+'</b><div class="sub">'+esc(nm)+'</div></div>'
- +'<button class="ib" onclick="logout()" aria-label="Keluar">'+ic(IC.out)+'</button></div>'
+ // Dasbor sudah punya hero header sendiri (avatar + nama + keluar di dalam hero)
+ // Jadi top bar hanya ditampilkan untuk tab selain Dasbor → tidak dobel header.
+ const showTop=S.tab!=='dash';
+ const topBar=showTop?'<div class="ab"><div class="av">'+esc(nm.charAt(0).toUpperCase())+'</div>'
+   +'<div style="flex:1;min-width:0"><b>'+cur[1]+'</b><div class="sub">'+esc(nm)+'</div></div>'
+   +'<button class="ib" onclick="logout()" aria-label="Keluar">'+ic(IC.out)+'</button></div>':'';
+ a.innerHTML=topBar
  +'<div class="fi">'+(S.tab==='absen'?V.absen():S.tab==='dash'?V.dash():'<div class="c">'+V[S.tab]()+'</div>')+'</div>'
  +'<nav class="bn">'+T.map(t=>'<button class="'+(S.tab===t[0]?'on':'')+'" onclick="S.tab=\''+t[0]+'\';S.edit=null;render()">'
    +'<span class="ic">'+ic(t[2])+'</span>'+t[1]+'</button>').join('')+'</nav>';
