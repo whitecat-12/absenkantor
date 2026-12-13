@@ -387,7 +387,14 @@ function vAbsen(){
  else if(!a){bt='ABSEN MASUK';onc="mulai('in')"}
  else if(!a.out){bt='ABSEN PULANG';onc="mulai('out')";cls=' out'}
  else{bt='SELESAI';dis=' disabled'}
- return '<div class="hero"><div class="hd" id="tgl"></div><div class="big" id="jam"></div><div class="chip">'+esc(e.name)+' · '+st+'</div></div>'
+ // HEADER ABSEN: Menggabungkan info user + logout + jam ke dalam hero
+ return '<div class="hero" style="padding:calc(18px + env(safe-area-inset-top,0px)) 20px 108px">'
+ +'<div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">'
+ +'<div class="av">'+esc(e.name.charAt(0).toUpperCase())+'</div>'
+ +'<div style="flex:1;min-width:0;text-align:left"><b style="font-size:16px;font-weight:650;letter-spacing:-.2px">Absen</b>'
+ +'<div class="sub">'+esc(e.name)+'</div></div>'
+ +'<button class="ib" onclick="logout()" aria-label="Keluar">'+ic(IC.out)+'</button></div>'
+ +'<div class="hd" id="tgl"></div><div class="big" id="jam"></div><div class="chip">'+esc(e.name)+' · '+st+'</div></div>'
  +'<div class="c"><button class="cb'+cls+'" onclick="'+onc+'"'+dis+'>'+ic(cls?IC.out:IC.in)+'<span>'+bt+'</span></button>'
  +'<p class="mu center" style="margin:0 0 4px;font-size:13px">Jam kerja '+c.masuk+' – '+c.pulang+' · toleransi '+c.toler+' menit</p>'
  +'<div class="g2" style="margin-top:16px">'
@@ -451,11 +458,11 @@ function vDash(){
  return '<div class="hero sm" style="padding:calc(18px + env(safe-area-inset-top,0px)) 20px 78px">'
  +'<div style="display:flex;align-items:center;gap:12px;margin-bottom:18px">'
  +'<div class="av" style="font-size:11px;letter-spacing:.4px">MP</div>'
- +'<div style="flex:1;min-width:0"><b style="font-size:16px;font-weight:650;letter-spacing:-.2px">Dasbor</b>'
+ +'<div style="flex:1;min-width:0;text-align:left"><b style="font-size:16px;font-weight:650;letter-spacing:-.2px">Dasbor</b>'
  +'<div class="sub">Mitra Pratama · Administrator</div></div>'
  +'<button class="ib" onclick="logout()" aria-label="Keluar">'+ic(IC.out)+'</button></div>'
  +'<div style="display:flex;align-items:center;gap:16px">'
- +'<div style="flex:1"><div class="hd">Kehadiran hari ini</div>'
+ +'<div style="flex:1;text-align:left"><div class="hd">Kehadiran hari ini</div>'
  +'<div style="font-size:36px;font-weight:700;line-height:1.2">'+h+'<span style="font-size:18px;font-weight:400;opacity:.78"> / '+n+'</span></div>'
  +'<div class="hd" id="tgl" style="margin-top:2px"></div></div>'+ring+'</div></div>'
  +'<div class="stg"><div class="sc s1">'+ic(IC2.ok)+'<b>'+h+'</b><span>Hadir</span></div>'
@@ -673,9 +680,9 @@ function render(){
  const V={absen:vAbsen,riw:vRiw,dash:vDash,rekap:vRekap,izin:vIzin,emp:vEmp,cfg:vCfg};
  if(!V[S.tab])S.tab=T[0][0];
  const nm=adm?'Administrator':emp(S.user.id).name,cur=T.find(t=>t[0]===S.tab)||T[0];
- // Dasbor sudah punya hero header sendiri (avatar + nama + keluar di dalam hero)
- // Jadi top bar hanya ditampilkan untuk tab selain Dasbor → tidak dobel header.
- const showTop=S.tab!=='dash';
+ // Dasbor & Absen sudah punya hero header sendiri (avatar + nama + keluar di dalam hero)
+ // Jadi top bar disembunyikan untuk kedua tab ini agar tidak dobel.
+ const showTop=S.tab!=='dash' && S.tab!=='absen';
  const topBar=showTop?'<div class="ab"><div class="av">'+esc(nm.charAt(0).toUpperCase())+'</div>'
    +'<div style="flex:1;min-width:0"><b>'+cur[1]+'</b><div class="sub">'+esc(nm)+'</div></div>'
    +'<button class="ib" onclick="logout()" aria-label="Keluar">'+ic(IC.out)+'</button></div>':'';
