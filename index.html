@@ -55,7 +55,7 @@ h1{font-size:20px;margin:0}h2{font-size:16px;margin:0 0 12px;letter-spacing:-.2p
 .logo{width:68px;height:68px;margin:0 auto;border-radius:22px;background:#fff;
   border:1px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;
   box-shadow:0 8px 22px rgba(0,0,0,.18)}
-.logo svg{width:44px;height:auto;display:block}
+.logo img{width:54px;height:54px;object-fit:contain;display:block}
 
 /* ---------- absen circle ---------- */
 .cb{--rc:rgba(30,107,214,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
@@ -218,6 +218,10 @@ svg.svg-inline--fa{height:1em;vertical-align:-.125em}
 .spin{width:38px;height:38px;border-radius:50%;border:3px solid var(--bd);border-top-color:var(--pr);
   animation:sp .8s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
+.av,.av2{overflow:hidden}
+.av img,.av2 img{width:100%;height:100%;object-fit:cover;display:block}
+.pf{display:flex;align-items:center;gap:14px}
+.pf .av2{width:72px;height:72px;flex:none;font-size:26px}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js" defer></script></head>
 <body><div class="w" id="app"></div><div id="md"></div><div id="tt"></div>
@@ -334,16 +338,8 @@ async function kirim(foto){
 /* ===== brand & login ===== */
 const ic=c=>'<i class="fas '+c+'"></i>';
 const IC={dash:'fa-table-columns',clock:'fa-clock',hist:'fa-clock-rotate-left',rekap:'fa-list-check',izin:'fa-calendar-check',emp:'fa-users',cfg:'fa-sliders',out:'fa-right-from-bracket',in:'fa-right-to-bracket'};
-const brandMark=()=>`<svg viewBox="0 0 120 80" aria-hidden="true">
-<polygon points="6,10 26,10 14,62 0,50" fill="#0b4f9e"/>
-<polygon points="36,10 56,10 30,82 16,70" fill="#0b4f9e"/>
-<polygon points="66,10 86,10 46,82 32,70" fill="#0b4f9e"/>
-<polygon points="30,10 42,10 36,28" fill="#6b7280"/>
-<polygon points="60,10 72,10 66,28" fill="#6b7280"/>
-<polygon points="92,10 100,10 78,52 68,44" fill="#6b7280"/>
-</svg>`;
 function loginView(){
-  return '<div class="hero lg"><div class="logo">'+brandMark()+'</div>'
+  return '<div class="hero lg"><div class="logo"><img src="logo.png" alt="Logo Mitra Pratama"></div>'
   +'<h1 style="color:#fff;margin-top:14px;font-size:22px;letter-spacing:.4px">Mitra Pratama</h1>'
   +'<div class="hd" style="letter-spacing:3px;font-size:10.5px;font-weight:700;opacity:.72;margin-top:1px">SOLUTION</div>'
   +'<div class="hd" style="margin-top:14px;opacity:.9">Absensi Karyawan · Selfie &amp; GPS</div></div>'
@@ -390,13 +386,14 @@ function vAbsen(){
  // HEADER ABSEN: Menggabungkan info user + logout + jam ke dalam hero
  return '<div class="hero" style="padding:calc(18px + env(safe-area-inset-top,0px)) 20px 108px">'
  +'<div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">'
- +'<div class="av">'+esc(e.name.charAt(0).toUpperCase())+'</div>'
+ +'<div class="av">'+isiAv(e.name,e.foto)+'</div>'
  +'<div style="flex:1;min-width:0;text-align:left"><b style="font-size:16px;font-weight:650;letter-spacing:-.2px">Absen</b>'
  +'<div class="sub">'+esc(e.name)+'</div></div>'
  +'<button class="ib" onclick="logout()" aria-label="Keluar">'+ic(IC.out)+'</button></div>'
  +'<div class="hd" id="tgl"></div><div class="big" id="jam"></div><div class="chip">'+esc(e.name)+' · '+st+'</div></div>'
  +'<div class="c"><button class="cb'+cls+'" onclick="'+onc+'"'+dis+'>'+ic(cls?IC.out:IC.in)+'<span>'+bt+'</span></button>'
  +'<p class="mu center" style="margin:0 0 4px;font-size:13px">Jam kerja '+c.masuk+' – '+c.pulang+' · toleransi '+c.toler+' menit</p>'
+ +kartuFoto(e)
  +'<div class="g2" style="margin-top:16px">'
  +'<div class="tile"><span class="mu" style="font-size:12.5px">'+ic('fa-right-to-bracket')+' Masuk</span><b>'+(a?a.in:'--:--')+'</b>'
  +(a?(a.late?'<small class="Terlambat">Telat '+fm(a.late)+'</small>':'<small class="Hadir">Tepat waktu</small>'):'<small class="mu">Belum absen</small>')
@@ -430,7 +427,28 @@ const q=JSON.stringify;
 const IC2={ok:'fa-circle-check',warn:'fa-triangle-exclamation',user:'fa-user-clock'};
 const PAL=['#0b4f9e','#1e6bd6','#2563eb','#3b82f6','#475569','#64748b','#0891b2','#334155'];
 const col=s=>PAL[[...String(s)].reduce((h,c)=>h+c.charCodeAt(0),0)%PAL.length];
-const avt=n=>'<div class="av2" style="background:'+col(n)+'">'+esc(String(n).charAt(0).toUpperCase())+'</div>';
+const isiAv=(n,f)=>String(f||'').startsWith('data:image/')?'<img src="'+esc(f)+'" alt="Foto '+esc(n)+'" onclick="showImg(this.src)">':esc(String(n).charAt(0).toUpperCase());
+const avt=(n,f)=>'<div class="av2" style="background:'+col(n)+'">'+isiAv(n,f)+'</div>';
+function kartuFoto(e){
+  return '<div class="card pf" style="margin-top:16px">'+avt(e.name,e.foto)+'<div style="flex:1;min-width:0"><b>Foto wajah</b>'
+  +'<p class="mu" style="margin:2px 0 10px;font-size:13px">'+(e.foto?'Ketuk foto untuk memperbesar.':'Belum ada foto. Tambahkan foto wajah yang jelas.')+'</p>'
+  +'<button class="b s sm" onclick="$(\'fw\').click()">'+ic('fa-camera')+' '+(e.foto?'Ganti foto':'Tambah foto')+'</button>'
+  +'<input type="file" id="fw" accept="image/*" style="display:none" onchange="simpanFoto(this)"></div></div>';
+}
+function simpanFoto(input){
+  const f=input.files[0];if(!f)return;
+  const id=S.user.id,url=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{
+    const m=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=320;
+    c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,320,320);   // potong persegi di tengah
+    URL.revokeObjectURL(url);
+    const e=db.emp.find(x=>x.id===id);if(!e)return;
+    e.foto=c.toDataURL('image/jpeg',.7);
+    save();refresh();toast('Foto tersimpan');
+  };
+  im.onerror=()=>{URL.revokeObjectURL(url);toast('File bukan gambar yang bisa dibaca')};
+  im.src=url;
+}
 function mini(id){const p=payroll(id,ymd(nowD()).slice(0,7));
  return '<div class="sh"><span>Ringkasan bulan ini</span><span class="mu" style="font-weight:400;font-size:12.5px">'+bulanLabel(S.month)+'</span></div>'
  +'<div class="g2"><div class="tile"><span class="mu" style="font-size:12.5px">Hadir</span><b class="Hadir">'+p.hadir+'</b></div>'
@@ -474,14 +492,14 @@ function vDash(){
    return '<div><i style="height:'+Math.round(c/mx*80)+'px"></i>'+c+'<br>'+HARI[new Date(x+'T00:00').getDay()]+'</div>'}).join('')
  +'</div></div><div class="sh"><span>Pantauan hari ini</span></div>'
  +(rows.map(({e,r})=>{const a=r.a;
-   return '<div class="li">'+avt(e.name)+'<div class="m"><b>'+esc(e.name)+'</b>'
+   return '<div class="li">'+avt(e.name,e.foto)+'<div class="m"><b>'+esc(e.name)+'</b>'
    +'<span class="mu">'+(a?'Masuk '+a.in+(a.out?' · Pulang '+a.out:''):esc(e.jab||'-'))+'</span></div>'
    +'<div class="r">'+tag(r.s)+'<div style="margin-top:4px">'+(a?th(a.inFoto):'')+'</div></div></div>'}).join('')
    ||'<div class="em"><i class="fas fa-users"></i><p>Belum ada karyawan</p></div>')+'</div>';
 }
 function vHarian(){
  const rows=db.emp.map(e=>{const r=statusOf(e.id,S.date),a=r.a;
-   return '<div class="li">'+avt(e.name)+'<div class="m"><b>'+esc(e.name)+'</b>'
+   return '<div class="li">'+avt(e.name,e.foto)+'<div class="m"><b>'+esc(e.name)+'</b>'
    +'<span class="mu">'+(a?a.in+' – '+(a.out||'...')+(a.late?' · telat '+fm(a.late):''):'Tidak ada absen')+'</span>'
    +'<div style="margin-top:4px">'+(a?th(a.inFoto)+th(a.outFoto)+loc(a.inLoc):'')+'</div></div>'
    +'<div class="r">'+tag(r.s)+'</div></div>'}).join('');
@@ -518,7 +536,7 @@ function izinList(){
  const list=db.leave.filter(l=>adm||l.emp===S.user.id).sort((a,b)=>b.from.localeCompare(a.from));
  return '<div class="sh"><span>Daftar izin</span><span class="mu" style="font-weight:400;font-size:12.5px">'+list.length+' pengajuan</span></div>'
  +(list.map(l=>{const e=emp(l.emp);
-   return '<div class="li">'+avt(e.name)+'<div class="m">'
+   return '<div class="li">'+avt(e.name,e.foto)+'<div class="m">'
    +'<b>'+(adm?esc(e.name)+' · ':'')+l.type+'</b>'
    +'<span class="mu">'+l.from+(l.to!==l.from?' → '+l.to:'')+(l.note?' · '+esc(l.note):'')+'</span>'
    +(adm?'<div class="row" style="margin-top:8px">'
@@ -558,7 +576,7 @@ function vEmp(){
  +'<p class="row" style="margin:18px 0 0"><button class="b" onclick="saveEmp()">Simpan</button>'
  +'<button class="b s" onclick="S.edit=null;render()">Batal</button></p></div>':'';
  return form+'<div class="sh"><span>'+db.emp.length+' karyawan</span></div>'
- +db.emp.map(x=>'<div class="li">'+avt(x.name)+'<div class="m"><b>'+esc(x.name)+'</b>'
+ +db.emp.map(x=>'<div class="li">'+avt(x.name,x.foto)+'<div class="m"><b>'+esc(x.name)+'</b>'
  +'<span class="mu">'+esc(x.jab||'-')+' · '+rp((x.pokok||0)+(x.tunj||0))+'</span></div>'
  +'<div class="r"><button class="b sm s" onclick="S.edit='+q(x.id)+';render();scrollTo(0,0)">'+ic('fa-pen')+'</button> '
  +'<button class="b sm d" onclick="delEmp('+q(x.id)+')">'+ic('fa-trash')+'</button></div></div>').join('')
@@ -683,7 +701,7 @@ function render(){
  // Dasbor & Absen sudah punya hero header sendiri (avatar + nama + keluar di dalam hero)
  // Jadi top bar disembunyikan untuk kedua tab ini agar tidak dobel.
  const showTop=S.tab!=='dash' && S.tab!=='absen';
- const topBar=showTop?'<div class="ab"><div class="av">'+esc(nm.charAt(0).toUpperCase())+'</div>'
+ const topBar=showTop?'<div class="ab"><div class="av">'+isiAv(nm,adm?'':emp(S.user.id).foto)+'</div>'
    +'<div style="flex:1;min-width:0"><b>'+cur[1]+'</b><div class="sub">'+esc(nm)+'</div></div>'
    +'<button class="ib" onclick="logout()" aria-label="Keluar">'+ic(IC.out)+'</button></div>':'';
  a.innerHTML=topBar
@@ -752,7 +770,9 @@ function sync() {
 
 function gagal(e) {
   console.error(e);
-  FBERR = 'Gagal tersambung ke Firebase (' + (e.code || e.message) + '). Periksa Authentication, Firestore, dan Rules di Firebase Console.';
+  FBERR = e.code === 'permission-denied' && auth.currentUser
+    ? 'Perangkat ini belum terdaftar. Kirim kode ini ke admin: ' + auth.currentUser.uid
+    : 'Gagal tersambung ke Firebase (' + (e.code || e.message) + '). Periksa Authentication, Firestore, dan Rules di Firebase Console.';
   READY = false; render();
 }
 
