@@ -30,7 +30,7 @@ h1{font-size:20px;margin:0}h2{font-size:16px;margin:0 0 12px;letter-spacing:-.2p
 
 /* ---------- top bar ---------- */
 .ab{position:sticky;top:0;z-index:12;display:flex;align-items:center;gap:12px;
-  padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;
+  padding:calc(10px + 0px) 16px 10px;
   background:linear-gradient(135deg,#073b73,#0b4f9e 55%,#1e6bd6);color:#fff;
   box-shadow:0 2px 16px rgba(7,59,115,.28)}
 .ab b{font-size:17px;font-weight:650;letter-spacing:-.2px}
@@ -223,7 +223,7 @@ svg.svg-inline--fa{height:1em;vertical-align:-.125em}
 .pf{display:flex;align-items:center;gap:14px}
 .pf .av2{width:72px;height:72px;flex:none;font-size:26px}
 /* header ringkas */
-.hero.lg{padding:calc(16px + env(safe-area-inset-top,0px)) 20px 68px}
+.hero.lg{padding:calc(16px + 0px) 20px 68px}
 .hero.lg .logo{width:56px;height:56px;border-radius:18px}
 .hero.lg .logo img{width:44px;height:44px}
 .hero .big{font-size:40px;line-height:1.15;margin:0 0 6px}
@@ -390,7 +390,7 @@ function vAbsen(){
  else if(!a.out){bt='ABSEN PULANG';onc="mulai('out')";cls=' out'}
  else{bt='SELESAI';dis=' disabled'}
  // HEADER ABSEN: Menggabungkan info user + logout + jam ke dalam hero
- return '<div class="hero" style="padding:calc(12px + env(safe-area-inset-top,0px)) 20px 80px">'
+ return '<div class="hero" style="padding:calc(12px + 0px) 20px 80px">'
  +'<div style="display:flex;align-items:center;gap:12px;margin-bottom:6px">'
  +'<div class="av">'+isiAv(e.name,e.foto)+'</div>'
  +'<div style="flex:1;min-width:0;text-align:left"><b style="font-size:16px;font-weight:650;letter-spacing:-.2px">Absen</b>'
@@ -479,7 +479,7 @@ function vDash(){
  +'<circle cx="44" cy="44" r="34" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-pc/100))+'" transform="rotate(-90 44 44)"/>'
  +'<text x="44" y="50" text-anchor="middle" fill="#fff" font-size="18" font-weight="700">'+pc+'%</text></svg>';
  // HERO tunggal: avatar + nama + tombol keluar digabung di dalam hero
- return '<div class="hero sm" style="padding:calc(12px + env(safe-area-inset-top,0px)) 20px 70px">'
+ return '<div class="hero sm" style="padding:calc(12px + 0px) 20px 70px">'
  +'<div style="display:flex;align-items:center;gap:12px;margin-bottom:18px">'
  +'<div class="av" style="font-size:11px;letter-spacing:.4px">MP</div>'
  +'<div style="flex:1;min-width:0;text-align:left"><b style="font-size:16px;font-weight:650;letter-spacing:-.2px">Dasbor</b>'
