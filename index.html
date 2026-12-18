@@ -228,6 +228,105 @@ svg.svg-inline--fa{height:1em;vertical-align:-.125em}
 .hero.lg .logo img{width:44px;height:44px}
 .hero .big{font-size:40px;line-height:1.15;margin:0 0 6px}
 .cb{width:132px;height:132px;margin-top:-66px}
+
+/* ===== TAMPILAN RINGKAS & RAPI ===== */
+body{font-size:14px;line-height:1.45}
+h2{font-size:14.5px;margin:0 0 10px;font-weight:700}
+.w{padding-bottom:78px}
+.c{padding:10px 12px}
+:root{--r:14px}
+.card,.st,.li,.tile{box-shadow:0 1px 2px rgba(16,32,28,.05),0 3px 10px -6px rgba(16,32,28,.22);border:1px solid color-mix(in srgb,var(--bd) 55%,transparent)}
+.card{padding:12px 14px;margin-bottom:10px}
+
+/* top bar */
+.ab{padding:8px 14px;gap:10px;box-shadow:0 1px 10px rgba(7,59,115,.22)}
+.ab b{font-size:15px}
+.sub{font-size:11.5px}
+.av{width:32px;height:32px;border-radius:11px;font-size:12px}
+.ib{width:32px;height:32px;font-size:14px}
+
+/* hero */
+.hero{border-radius:0 0 22px 22px}
+.hero::before{width:170px;height:170px;right:-60px;top:-70px}
+.hero::after{width:110px;height:110px}
+.hero.sm{padding:10px 16px 50px!important}
+.hero:not(.sm):not(.lg){padding:10px 16px 68px!important}
+.hero .big{font-size:34px;margin:0 0 6px;letter-spacing:1px}
+.hd{font-size:12.5px}
+.chip{padding:3px 12px;font-size:12px}
+.hero>div:first-child{margin-bottom:2px!important}
+
+/* tombol absen */
+.cb{width:112px;height:112px;margin:-60px auto 12px;border-width:5px;font-size:11px;gap:4px;letter-spacing:.6px}
+.cb svg.svg-inline--fa{width:28px;height:28px}
+
+/* kartu statistik dasbor */
+.stg{gap:8px;margin:-38px 12px 0}
+.sc{border-radius:14px;padding:10px 12px;box-shadow:0 6px 14px -8px rgba(0,0,0,.4)}
+.sc svg.svg-inline--fa{width:15px;height:15px;margin-bottom:0}
+.sc b{font-size:22px}
+.sc span{font-size:11px}
+.g{gap:8px;grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}
+.g2{gap:8px}
+.tile{padding:10px 12px}
+.tile b{font-size:20px}
+.tile small{font-size:11px}
+.st{padding:9px 12px;border-left-width:3px}
+.st b{font-size:19px}
+.st span{font-size:11.5px}
+.sh{margin:14px 4px 7px;font-size:13px}
+.em{padding:24px 14px;font-size:13px}
+.em i{font-size:22px;margin-bottom:6px}
+.tg{padding:2px 8px;font-size:10.5px}
+
+/* daftar */
+.li{padding:8px 12px;gap:10px;margin-bottom:7px}
+.av2{width:34px;height:34px;border-radius:11px;font-size:14px}
+.m b{font-size:13.5px}
+.m span{font-size:11.5px}
+.dt{width:40px;height:44px;border-radius:12px}
+.dt b{font-size:16px}
+.dt span{font-size:9.5px}
+.pf .av2{width:56px;height:56px;font-size:21px}
+.tot{border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.tot b{font-size:21px}
+.tot span{font-size:12px}
+.chips{margin:8px 0 2px;gap:5px}
+.chips span{font-size:10.5px;padding:3px 8px}
+.ln{font-size:12.5px;padding:5px 0}
+.bars{height:84px;gap:6px}
+.bars div{font-size:10.5px}
+
+/* form */
+label{font-size:11.5px;margin:10px 0 4px 2px}
+input,select,textarea{min-height:42px;padding:0 12px;border-radius:11px;font-size:16px}
+select{padding-right:38px;background-position:right 12px center;background-size:14px}
+textarea{min-height:76px;padding:10px 12px}
+input[type=file]{padding:6px 8px;font-size:13px}
+input[type=file]::file-selector-button{padding:6px 11px;border-radius:8px}
+input[type=checkbox]{width:19px!important;height:19px}
+.f{gap:0 10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.chk{font-size:13px;margin:9px 0 0;padding:8px 11px;border-radius:11px;gap:9px}
+.seg{padding:3px}
+.seg button{padding:7px;font-size:13px}
+
+/* tombol */
+button.b,.b{padding:9px 16px;font-size:13px}
+button.sm{padding:5px 10px;font-size:12px}
+.fab{width:48px;height:48px;border-radius:16px;font-size:18px;bottom:calc(70px + env(safe-area-inset-bottom,0px));box-shadow:0 8px 18px -6px rgba(11,79,158,.75)}
+
+/* navigasi bawah */
+.bn{padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
+.bn button{font-size:10px;gap:1px}
+.bn .ic{padding:3px 14px;font-size:15px;border-radius:12px}
+
+/* tabel & modal */
+table{font-size:12.5px}
+th,td{padding:6px 8px}
+th{font-size:11.5px}
+.th{width:28px;height:28px;border-radius:7px}
+#md>div{padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));border-radius:22px 22px 0 0}
+#tt{font-size:12.5px;padding:9px 15px;border-radius:10px}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/js/all.min.js" defer></script></head>
 <body><div class="w" id="app"></div><div id="md"></div><div id="tt"></div>
@@ -244,6 +343,7 @@ const rp=n=>'Rp '+Math.round(n).toLocaleString('id-ID');
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const HARI=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
 const bulanLabel=m=>{try{return new Date(m+'-01T00:00').toLocaleDateString('id-ID',{month:'long',year:'numeric'})}catch(e){return m}};
+const PIN_ADMIN0='1234',PIN_EMP0='0000';
 const seed=()=>({cfg:{masuk:'08:00',pulang:'17:00',toler:5,denda:1000,lat:'',lng:'',radius:100,wajib:false,pinAdmin:'1234'},
 emp:[{id:'e1',name:'Budi Santoso',jab:'Staf',pin:'0000',pokok:3000000,tunj:500000},{id:'e2',name:'Siti Aminah',jab:'Admin',pin:'0000',pokok:3200000,tunj:400000}],att:[],leave:[]});
 let db;try{db=JSON.parse(localStorage.getItem(K))}catch(e){}if(!db||!db.cfg)db=seed();
@@ -357,7 +457,7 @@ function loginView(){
   +'<div id="lk"><label>Nama</label><input id="ln" list="nl" autocomplete="off" placeholder="Ketik nama Anda"><datalist id="nl">'+db.emp.map(e=>'<option value="'+esc(e.name)+'">').join('')+'</datalist></div>'
   +'<label>PIN</label><input id="lp" type="password" inputmode="numeric" autocomplete="off" placeholder="Masukkan PIN" onkeydown="if(event.key===\'Enter\')login()">'
   +'<p style="margin:18px 0 0"><button class="b" onclick="login()" style="width:100%">Masuk</button></p>'
-  +'<p class="mu center" style="font-size:12px;margin:14px 0 0">Lupa PIN? Hubungi admin kantor.</p>'
+  +'<p class="mu center" style="font-size:12px;margin:14px 0 0">Pertama kali masuk? Karyawan pakai PIN awal 0000, lalu buat PIN sendiri. Lupa PIN? Hubungi admin kantor.</p>'
   +'</div></div>';
 }
 function setRole(r){const s=$('lr');if(s)s.value=r;loginRole()}
@@ -368,15 +468,43 @@ function loginRole(){
 }
 function login(){
   const r=$('lr').value,p=$('lp').value;
-  if(r==='a'){if(p!==String(db.cfg.pinAdmin))return toast('PIN admin salah');S.user={role:'admin'};S.tab='dash'}
+  if(r==='a'){if(p!==String(db.cfg.pinAdmin))return toast('PIN admin salah');S.user={role:'admin'};S.tab='dash';setTimeout(cekPin,300)}
   else{const nm=$('ln').value.trim().toLowerCase(),e=db.emp.find(x=>x.name.trim().toLowerCase()===nm);
     if(!nm)return toast('Ketik nama Anda dulu');
     if(!e)return toast('Nama tidak ditemukan, cek ejaan atau hubungi admin');
     if(!e.pin||p!==String(e.pin))return toast('PIN salah');
-    S.user={role:'k',id:e.id};S.tab='absen';setTimeout(offerFp,500)}
+    S.user={role:'k',id:e.id};S.tab='absen';setTimeout(()=>{if(!cekPin())offerFp()},500)}
   render();
 }
 function logout(){S.user=null;render()}
+/* ===== ganti PIN (wajib jika masih PIN awal) ===== */
+function pinSaatIni(){return S.user.role==='admin'?String(db.cfg.pinAdmin):String((db.emp.find(x=>x.id===S.user.id)||{}).pin||'')}
+function cekPin(){
+  if(!S.user)return false;
+  const awal=S.user.role==='admin'?PIN_ADMIN0:PIN_EMP0;
+  if(pinSaatIni()!==awal)return false;
+  gantiPin(true);return true;
+}
+function gantiPin(wajib){
+  $('md').innerHTML='<div><h2>'+(wajib?'Buat PIN baru':'Ganti PIN')+'</h2>'
+  +'<p class="mu" style="font-size:13.5px;margin-top:0">'+(wajib?'Anda masih memakai PIN awal. Buat PIN sendiri agar akun aman.':'Masukkan PIN baru Anda.')+'</p>'
+  +'<label>PIN baru (4-6 angka)</label><input id="np1" type="password" inputmode="numeric" maxlength="6" autocomplete="off">'
+  +'<label>Ulangi PIN baru</label><input id="np2" type="password" inputmode="numeric" maxlength="6" autocomplete="off" onkeydown="if(event.key===\'Enter\')simpanPin('+(wajib?1:0)+')">'
+  +'<div class="row" style="margin-top:18px"><button class="b" onclick="simpanPin('+(wajib?1:0)+')">Simpan PIN</button>'
+  +(wajib?'':'<button class="b s" onclick="closeMd()">Batal</button>')+'</div></div>';
+  $('md').style.display='flex';setTimeout(()=>{const i=$('np1');if(i)i.focus()},100);
+}
+function simpanPin(wajib){
+  const a=$('np1').value.trim(),b=$('np2').value.trim(),adm=S.user.role==='admin';
+  if(!/^\d{4,6}$/.test(a))return toast('PIN harus 4 sampai 6 angka');
+  if(a===(adm?PIN_ADMIN0:PIN_EMP0))return toast('PIN tidak boleh sama dengan PIN awal');
+  if(a!==b)return toast('Kedua PIN tidak sama');
+  if(adm)db.cfg.pinAdmin=a;else db.emp.find(x=>x.id===S.user.id).pin=a;
+  save();closeMd();toast('PIN berhasil disimpan');render();
+  if(!adm&&wajib)setTimeout(offerFp,400);
+}
+function resetPinEmp(){$('eP').value=PIN_EMP0;toast('PIN diatur ke '+PIN_EMP0+'. Tekan Simpan untuk menyimpan')}
+
 
 /* ===== tampilan ===== */
 function tag(s){return '<span class="tg '+s+'">'+s+'</span>'}
@@ -395,7 +523,7 @@ function vAbsen(){
  +'<div class="av">'+isiAv(e.name,e.foto)+'</div>'
  +'<div style="flex:1;min-width:0;text-align:left"><b style="font-size:16px;font-weight:650;letter-spacing:-.2px">Absen</b>'
  +'<div class="sub">'+esc(e.name)+'</div></div>'
- +'<button class="ib" onclick="logout()" aria-label="Keluar">'+ic(IC.out)+'</button></div>'
+ +'<button class="ib" onclick="gantiPin(false)" aria-label="Ganti PIN">'+ic('fa-key')+'</button> <button class="ib" onclick="logout()" aria-label="Keluar">'+ic(IC.out)+'</button></div>'
  +'<div class="hd" id="tgl"></div><div class="big" id="jam"></div><div class="chip">'+esc(e.name)+' · '+st+'</div></div>'
  +'<div class="c"><button class="cb'+cls+'" onclick="'+onc+'"'+dis+'>'+ic(cls?IC.out:IC.in)+'<span>'+bt+'</span></button>'
  +'<p class="mu center" style="margin:0 0 4px;font-size:13px">Jam kerja '+c.masuk+' – '+c.pulang+' · toleransi '+c.toler+' menit</p>'
@@ -484,7 +612,7 @@ function vDash(){
  +'<div class="av" style="font-size:11px;letter-spacing:.4px">MP</div>'
  +'<div style="flex:1;min-width:0;text-align:left"><b style="font-size:16px;font-weight:650;letter-spacing:-.2px">Dasbor</b>'
  +'<div class="sub">Mitra Pratama · Administrator</div></div>'
- +'<button class="ib" onclick="logout()" aria-label="Keluar">'+ic(IC.out)+'</button></div>'
+ +'<button class="ib" onclick="gantiPin(false)" aria-label="Ganti PIN">'+ic('fa-key')+'</button> <button class="ib" onclick="logout()" aria-label="Keluar">'+ic(IC.out)+'</button></div>'
  +'<div style="display:flex;align-items:center;gap:16px">'
  +'<div style="flex:1;text-align:left"><div class="hd">Kehadiran hari ini</div>'
  +'<div style="font-size:36px;font-weight:700;line-height:1.2">'+h+'<span style="font-size:18px;font-weight:400;opacity:.78"> / '+n+'</span></div>'
@@ -576,7 +704,9 @@ function vEmp(){
  const form=e?'<div class="card"><h2>'+(S.edit==='new'?'Tambah':'Ubah')+' Karyawan</h2><div class="f">'
  +'<div><label>Nama</label><input id="eN" value="'+esc(e.name)+'"></div>'
  +'<div><label>Jabatan</label><input id="eJ" value="'+esc(e.jab)+'"></div>'
- +'<div><label>PIN</label><input id="eP" value="'+esc(e.pin)+'" inputmode="numeric"></div>'
+ +'<div><label>PIN</label><input id="eP" value="'+esc(e.pin)+'" inputmode="numeric">'
+ +'<p class="mu" style="font-size:12px;margin:6px 0 0">PIN awal '+PIN_EMP0+'. Jika masih '+PIN_EMP0+', karyawan diminta membuat PIN sendiri saat pertama masuk.</p>'
+ +'<p style="margin:8px 0 0"><button type="button" class="b s sm" onclick="resetPinEmp()">'+ic('fa-rotate-left')+' Reset ke '+PIN_EMP0+'</button></p></div>'
  +'<div><label>Gaji pokok (Rp)</label><input id="eG" type="number" value="'+(e.pokok||0)+'"></div>'
  +'<div><label>Tunjangan (Rp)</label><input id="eT" type="number" value="'+(e.tunj||0)+'"></div></div>'
  +'<p class="row" style="margin:18px 0 0"><button class="b" onclick="saveEmp()">Simpan</button>'
@@ -613,7 +743,8 @@ function vCfg(){
   +'<label class="chk"><input type="checkbox" id="cW"'+(c.wajib?' checked':'')+'> Wajib berada dalam radius kantor</label>'
   +'<label class="chk"><input type="checkbox" id="cF"'+(c.wajibFp?' checked':'')+'> Wajib sidik jari saat absen</label>'
   +'<p style="margin:14px 0 0"><button class="b s sm" onclick="pakaiLokasi()">'+ic('fa-location-crosshairs')+' Pakai lokasi saya sekarang</button></p></div>'
-  +'<div class="card"><h2>Keamanan</h2><label>PIN admin</label><input id="cA" value="'+esc(c.pinAdmin)+'" style="max-width:220px">'
+  +'<div class="card"><h2>Keamanan</h2><label>PIN admin</label><input id="cA" value="'+esc(c.pinAdmin)+'" inputmode="numeric" style="max-width:220px">'
+  +'<p class="mu" style="font-size:12px;margin:6px 0 0">PIN awal admin '+PIN_ADMIN0+'. Ganti dengan PIN Anda sendiri.</p>'
   +'<p class="row" style="margin:18px 0 0"><button class="b" onclick="saveCfg()">Simpan pengaturan</button>'
   +'<button class="b d" onclick="resetAll()">Hapus semua data</button></p></div>';
 }
@@ -621,7 +752,7 @@ async function pakaiLokasi(){toast('Mencari lokasi...');const p=await gps();if(!
 function saveCfg(){
   Object.assign(db.cfg,{masuk:$('cM').value,pulang:$('cP').value,toler:+$('cT').value||0,denda:+$('cD').value||0,
     lat:$('cLa').value.trim(),lng:$('cLo').value.trim(),radius:+$('cR').value||100,
-    wajib:$('cW').checked,wajibFp:$('cF').checked,pinAdmin:$('cA').value||'1234'});
+    wajib:$('cW').checked,wajibFp:$('cF').checked,pinAdmin:$('cA').value||PIN_ADMIN0});
   save();toast('Pengaturan tersimpan');
 }
 function resetAll(){
@@ -709,7 +840,7 @@ function render(){
  const showTop=S.tab!=='dash' && S.tab!=='absen';
  const topBar=showTop?'<div class="ab"><div class="av">'+isiAv(nm,adm?'':emp(S.user.id).foto)+'</div>'
    +'<div style="flex:1;min-width:0"><b>'+cur[1]+'</b><div class="sub">'+esc(nm)+'</div></div>'
-   +'<button class="ib" onclick="logout()" aria-label="Keluar">'+ic(IC.out)+'</button></div>':'';
+   +'<button class="ib" onclick="gantiPin(false)" aria-label="Ganti PIN">'+ic('fa-key')+'</button> <button class="ib" onclick="logout()" aria-label="Keluar">'+ic(IC.out)+'</button></div>':'';
  a.innerHTML=topBar
  +'<div class="fi">'+(S.tab==='absen'?V.absen():S.tab==='dash'?V.dash():'<div class="c">'+V[S.tab]()+'</div>')+'</div>'
  +'<nav class="bn">'+T.map(t=>'<button class="'+(S.tab===t[0]?'on':'')+'" onclick="S.tab=\''+t[0]+'\';S.edit=null;render()">'
