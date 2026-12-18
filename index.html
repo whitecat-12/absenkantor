@@ -439,7 +439,7 @@ let READY=false,FBERR='';
 window.siap=new Promise(r=>window.siapOK=r);
 ['input','change'].forEach(n=>document.addEventListener(n,e=>{if(e.target.dataset)e.target.dataset.dirty=1}));
 function refresh(){
-  if(S.user&&S.user.role==='k'&&!db.emp.find(e=>e.id===S.user.id))S.user=null;
+  if(S.user&&S.user.role==='k'&&!db.emp.find(e=>e.id===S.user.id)){S.user=null;sesClear()}
   const keep=[...document.querySelectorAll('#app [data-dirty][id]')].filter(e=>e.type!=='file').map(e=>[e.id,e.type==='checkbox'?e.checked:e.value,e.type==='checkbox']);
   const f=document.activeElement&&document.activeElement.id;
   render();
@@ -570,9 +570,15 @@ function login(){
     if(!e)return toast('Nama tidak ditemukan, cek ejaan atau hubungi admin');
     if(!e.pin||p!==String(e.pin))return toast('PIN salah');
     S.user={role:'k',id:e.id};S.tab='absen';setTimeout(offerFp,500)}
-  render();
+  sesSave();render();
 }
-function logout(){S.user=null;render()}
+const SESK='mp_sesi';
+function sesSave(){try{localStorage.setItem(SESK,JSON.stringify(S.user))}catch(e){}}
+function sesClear(){try{localStorage.removeItem(SESK)}catch(e){}}
+function sesLoad(){try{const x=JSON.parse(localStorage.getItem(SESK));
+  if(x&&x.role==='admin')return{role:'admin'};
+  if(x&&x.role==='k'&&db.emp.find(e=>e.id===x.id))return{role:'k',id:x.id}}catch(e){}return null}
+function logout(){S.user=null;sesClear();render()}
 
 /* ===== ganti PIN ===== */
 function pinSaatIni(){return S.user.role==='admin'?String(db.cfg.pinAdmin):String((db.emp.find(x=>x.id===S.user.id)||{}).pin||'')}
@@ -850,7 +856,7 @@ function saveCfg(){
 }
 function resetAll(){
   if(!resetAll.c){resetAll.c=1;setTimeout(()=>resetAll.c=0,4000);return toast('Tekan lagi dalam 4 detik untuk menghapus data di SEMUA perangkat')}
-  db=seed();save();S.user=null;render();
+  db=seed();save();S.user=null;sesClear();render();
 }
 
 /* ===== sidik jari ===== */
@@ -910,6 +916,7 @@ function fpCard(id){
 function render(){
  const a=$('app');
  if(!READY){a.innerHTML='<div class="boot">'+(FBERR?'':'<div class="spin"></div>')+'<p class="mu" style="max-width:320px">'+(FBERR?esc(FBERR):'Menghubungkan ke server...')+'</p></div>';return}
+ if(!S.user){const x=sesLoad();if(x){S.user=x;S.tab=x.role==='admin'?'dash':'absen'}}
  if(!S.user){a.innerHTML=loginView();return}
  const adm=S.user.role==='admin';
  const T=adm?[['dash','Dasbor',IC.dash],['rekap','Rekap',IC.rekap],['izin','Izin',IC.izin],['emp','Karyawan',IC.emp],['cfg','Setelan',IC.cfg]]
