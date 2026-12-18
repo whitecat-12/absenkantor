@@ -533,7 +533,7 @@ function loginView(){
   +'<div id="lk"><label>Nama</label><input id="ln" list="nl" autocomplete="off" placeholder="Ketik nama Anda"><datalist id="nl">'+db.emp.map(e=>'<option value="'+esc(e.name)+'">').join('')+'</datalist></div>'
   +'<label>PIN</label><input id="lp" type="password" inputmode="numeric" autocomplete="off" placeholder="Masukkan PIN" onkeydown="if(event.key===\'Enter\')login()">'
   +'<p style="margin:18px 0 0"><button class="b" onclick="login()" style="width:100%">Masuk</button></p>'
-  +'<p class="mu center" style="font-size:12px;margin:14px 0 0">Pertama kali masuk? Karyawan pakai PIN awal 0000, lalu buat PIN sendiri. Lupa PIN? Hubungi admin kantor.</p>'
+  +'<p class="mu center" style="font-size:12px;margin:14px 0 0">PIN dibuat oleh admin. Lupa PIN? Hubungi admin kantor.</p>'
   +'</div></div>';
 }
 function setRole(r){const s=$('lr');if(s)s.value=r;loginRole()}
@@ -549,7 +549,7 @@ function login(){
     if(!nm)return toast('Ketik nama Anda dulu');
     if(!e)return toast('Nama tidak ditemukan, cek ejaan atau hubungi admin');
     if(!e.pin||p!==String(e.pin))return toast('PIN salah');
-    S.user={role:'k',id:e.id};S.tab='absen';setTimeout(()=>{if(!cekPin())offerFp()},500)}
+    S.user={role:'k',id:e.id};S.tab='absen';setTimeout(offerFp,500)}
   render();
 }
 function logout(){S.user=null;render()}
@@ -557,7 +557,7 @@ function logout(){S.user=null;render()}
 /* ===== ganti PIN ===== */
 function pinSaatIni(){return S.user.role==='admin'?String(db.cfg.pinAdmin):String((db.emp.find(x=>x.id===S.user.id)||{}).pin||'')}
 function cekPin(){
-  if(!S.user)return false;
+  if(!S.user||S.user.role!=='admin')return false;
   const awal=S.user.role==='admin'?PIN_ADMIN0:PIN_EMP0;
   if(pinSaatIni()!==awal)return false;
   gantiPin(true);return true;
@@ -580,7 +580,7 @@ function simpanPin(wajib){
   save();closeMd();toast('PIN berhasil disimpan');render();
   if(!adm&&wajib)setTimeout(offerFp,400);
 }
-function resetPinEmp(){$('eP').value=PIN_EMP0;toast('PIN diatur ke '+PIN_EMP0+'. Tekan Simpan untuk menyimpan')}
+function acakPinEmp(){$('eP').value=String(Math.floor(Math.random()*9000)+1000);toast('PIN dibuat. Tekan Simpan untuk menyimpan')}
 
 /* ===== tampilan ===== */
 function tag(s){return '<span class="tg '+s+'">'+s+'</span>'}
@@ -598,7 +598,7 @@ function vAbsen(){
  +'<div class="av">'+isiAv(e.name,e.foto)+'</div>'
  +'<div style="flex:1;min-width:0;text-align:left"><b style="font-size:16px;font-weight:650;letter-spacing:-.2px">Absen</b>'
  +'<div class="sub">'+esc(e.name)+'</div></div>'
- +'<button class="ib" onclick="gantiPin(false)" aria-label="Ganti PIN">'+ic('fa-key')+'</button> <button class="ib" onclick="logout()" aria-label="Keluar">'+ic(IC.out)+'</button></div>'
+ +'<button class="ib" onclick="logout()" aria-label="Keluar">'+ic(IC.out)+'</button></div>'
  +'<div class="hd" id="tgl"></div><div class="big" id="jam"></div><div class="chip">'+esc(e.name)+' · '+st+'</div></div>'
  +'<div class="c"><button class="cb'+cls+'" onclick="'+onc+'"'+dis+'>'+ic(cls?IC.out:IC.in)+'<span>'+bt+'</span></button>'
  +'<p class="mu center" style="margin:0 0 4px;font-size:13px">Jam kerja '+c.masuk+' – '+c.pulang+' · toleransi '+c.toler+' menit</p>'
@@ -771,13 +771,13 @@ function addIzin(){
 function setIzin(id,s){db.leave.find(l=>l.id===id).status=s;save();render()}
 function delIzin(id){db.leave=db.leave.filter(l=>l.id!==id);save();render()}
 function vEmp(){
- const e=S.edit==='new'?{name:'',jab:'',pin:'0000',pokok:0,tunj:0}:db.emp.find(x=>x.id===S.edit);
+ const e=S.edit==='new'?{name:'',jab:'',pin:'',pokok:0,tunj:0}:db.emp.find(x=>x.id===S.edit);
  const form=e?'<div class="card"><div class="chd">'+ic('fa-user-pen')+'<h2>'+(S.edit==='new'?'Tambah':'Ubah')+' Karyawan</h2></div><div class="f">'
  +'<div><label>'+ic('fa-user')+' Nama</label><input id="eN" value="'+esc(e.name)+'" placeholder="Nama lengkap"></div>'
  +'<div><label>'+ic('fa-briefcase')+' Jabatan</label><input id="eJ" value="'+esc(e.jab)+'" placeholder="Contoh: Staf"></div>'
  +'<div><label>'+ic('fa-lock')+' PIN</label><input id="eP" value="'+esc(e.pin)+'" inputmode="numeric" placeholder="4-6 angka">'
- +'<p class="mu" style="font-size:12px;margin:2px 0 0">PIN awal '+PIN_EMP0+'. Jika masih '+PIN_EMP0+', karyawan diminta membuat PIN sendiri saat pertama masuk.</p>'
- +'<p style="margin:6px 0 0"><button type="button" class="b s sm" onclick="resetPinEmp()">'+ic('fa-rotate-left')+' Reset ke '+PIN_EMP0+'</button></p></div>'
+ +'<p class="mu" style="font-size:12px;margin:2px 0 0">Admin yang membuat PIN. Beri tahu karyawan nama dan PIN ini. Karyawan tidak bisa mengubahnya sendiri.</p>'
+ +'<p style="margin:6px 0 0"><button type="button" class="b s sm" onclick="acakPinEmp()">'+ic('fa-dice')+' Buat PIN acak</button></p></div>'
  +'<div><label>'+ic('fa-wallet')+' Gaji pokok (Rp)</label><input id="eG" type="number" value="'+(e.pokok||0)+'" placeholder="0"></div>'
  +'<div><label>'+ic('fa-gift')+' Tunjangan (Rp)</label><input id="eT" type="number" value="'+(e.tunj||0)+'" placeholder="0"></div></div>'
  +'<p class="row" style="margin:18px 0 0"><button class="b" onclick="saveEmp()">'+ic('fa-floppy-disk')+' Simpan</button>'
@@ -790,8 +790,10 @@ function vEmp(){
  +'<button class="fab" onclick="S.edit='+q('new')+';render();scrollTo(0,0)" aria-label="Tambah karyawan">'+ic('fa-plus')+'</button>';
 }
 function saveEmp(){
-  const n=$('eN').value.trim();if(!n||!$('eP').value)return toast('Nama dan PIN wajib diisi');
-  const o={name:n,jab:$('eJ').value,pin:$('eP').value,pokok:+$('eG').value||0,tunj:+$('eT').value||0};
+  const n=$('eN').value.trim(),pn=$('eP').value.trim();if(!n||!pn)return toast('Nama dan PIN wajib diisi');
+  if(!/^\d{4,6}$/.test(pn))return toast('PIN harus 4 sampai 6 angka');
+  const kembar=db.emp.find(x=>x.name.trim().toLowerCase()===n.toLowerCase()&&x.id!==S.edit);if(kembar)return toast('Nama sudah dipakai karyawan lain');
+  const o={name:n,jab:$('eJ').value,pin:pn,pokok:+$('eG').value||0,tunj:+$('eT').value||0};
   if(S.edit==='new')db.emp.push({id:uid(),...o});else Object.assign(db.emp.find(x=>x.id===S.edit),o);
   S.edit=null;save();render();
 }
@@ -898,7 +900,7 @@ function render(){
  const showTop=S.tab!=='dash' && S.tab!=='absen';
  const topBar=showTop?'<div class="ab"><div class="av">'+isiAv(nm,adm?'':emp(S.user.id).foto)+'</div>'
    +'<div style="flex:1;min-width:0"><b>'+cur[1]+'</b><div class="sub">'+esc(nm)+'</div></div>'
-   +'<button class="ib" onclick="gantiPin(false)" aria-label="Ganti PIN">'+ic('fa-key')+'</button> <button class="ib" onclick="logout()" aria-label="Keluar">'+ic(IC.out)+'</button></div>':'';
+   +(adm?'<button class="ib" onclick="gantiPin(false)" aria-label="Ganti PIN">'+ic('fa-key')+'</button> ':'')+'<button class="ib" onclick="logout()" aria-label="Keluar">'+ic(IC.out)+'</button></div>':'';
  a.innerHTML=topBar
  +'<div class="fi">'+(S.tab==='absen'?V.absen():S.tab==='dash'?V.dash():'<div class="c">'+V[S.tab]()+'</div>')+'</div>'
  +'<nav class="bn">'+T.map(t=>'<button class="'+(S.tab===t[0]?'on':'')+'" onclick="S.tab=\''+t[0]+'\';S.edit=null;render()">'
