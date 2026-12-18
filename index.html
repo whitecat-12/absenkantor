@@ -632,7 +632,7 @@ function vRiw(){
  +'<span>Hadir '+p.hadir+' hari · Telat '+p.telat+'x ('+fm(p.mt)+') · Alpa '+p.alpa+'</span></div>'
  +(rows||'<div class="em"><i class="fas fa-clock-rotate-left"></i><p>Belum ada data absen bulan ini</p></div>');
 }
-const q=JSON.stringify;
+const q=v=>"'"+String(v).replace(/\\/g,'\\\\').replace(/'/g,"\\'")+"'";
 const IC2={ok:'fa-circle-check',warn:'fa-triangle-exclamation',user:'fa-user-clock'};
 const PAL=['#0b4f9e','#1e6bd6','#2563eb','#3b82f6','#475569','#64748b','#0891b2','#334155'];
 const col=s=>PAL[[...String(s)].reduce((h,c)=>h+c.charCodeAt(0),0)%PAL.length];
